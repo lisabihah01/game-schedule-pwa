@@ -10,7 +10,7 @@ nixPkgs = ['php84', 'php84Packages.composer', 'nodejs']
 cmds = [
     'npm install',
     'npm run build',
-    'composer install --no-dev --optimize-autoloader'
+    'composer install --no-dev --no-scripts --optimize-autoloader'
 ]
 
 [start]
