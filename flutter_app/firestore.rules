@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Schedules ─────────────────────────────────────────────────
+    // Anyone can read schedules (shared collaborative view)
+    // Only authenticated users can write (if you add auth later)
+    // For now: open read/write for prototype
+    match /schedules/{scheduleId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // ─── Change Requests ───────────────────────────────────────────
+    match /changeRequests/{requestId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true; // Owner updates status
+      allow delete: if false;
+    }
+
+    // ─── Activity Logs ─────────────────────────────────────────────
+    match /activityLogs/{logId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false; // Logs are immutable
+    }
+  }
+}
