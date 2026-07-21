@@ -1,13 +1,15 @@
 # Nixpacks configuration for Railway deployment of Laravel PWA
 
 [providers]
-providers = ['php']
+providers = ['node', 'php']
 
 [phases.setup]
-nixPkgs = ['php83', 'php83Packages.composer']
+nixPkgs = ['php83', 'php83Packages.composer', 'nodejs']
 
 [phases.build]
 cmds = [
+    'npm install',
+    'npm run build',
     'composer install --no-dev --optimize-autoloader'
 ]
 
